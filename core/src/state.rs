@@ -1,6 +1,5 @@
 use crate::traits::UcpError;
 
-/// Session-level state machine (Section 7.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SessionState {
     Init,
@@ -64,7 +63,6 @@ impl SessionState {
     }
 }
 
-/// Chunk-level state machine (Section 7.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ChunkState {
     Pending,

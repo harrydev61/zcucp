@@ -3,7 +3,6 @@ use crate::state::SessionState;
 use crate::wire::{FrameFlags, FramePrefix, FrameType};
 use std::slice;
 
-/// Zero-copy byte slice passed across the C-ABI boundary (Section 8.3).
 #[repr(C)]
 #[derive(Debug, Clone, Copy)]
 pub struct UcpByteView {
@@ -48,7 +47,6 @@ pub struct UcpError {
     pub code: i32,
 }
 
-/// Opaque session handle exposed over C-ABI.
 pub struct UcpSession {
     pub config: UcpConfig,
     pub state: SessionState,

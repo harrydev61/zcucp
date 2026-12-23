@@ -1,15 +1,11 @@
 use crate::traits::UcpError;
 
-/// Protocol magic bytes `'UC'` (`0x5543` in little-endian wire representation).
 pub const MAGIC: u16 = 0x5543;
 
-/// Current ZC-UCP protocol version (`0x01`).
 pub const PROTOCOL_VERSION: u8 = 0x01;
 
-/// Size of the fixed binary frame prefix in bytes.
 pub const PREFIX_LEN: usize = 24;
 
-/// Frame type identifiers (Section 3.2).
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FrameType {
@@ -39,7 +35,6 @@ impl TryFrom<u8> for FrameType {
     }
 }
 
-/// Frame-level bitmask flags (Section 3.3).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct FrameFlags(pub u32);
 
@@ -55,7 +50,6 @@ impl FrameFlags {
     }
 }
 
-/// 24-byte fixed little-endian prefix preceding every ZC-UCP frame (Section 3.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct FramePrefix {
     pub magic: u16,
@@ -86,7 +80,6 @@ impl FramePrefix {
         }
     }
 
-    /// Encodes the 24-byte prefix in little-endian byte order.
     pub fn encode(&self) -> [u8; PREFIX_LEN] {
         let mut buf = [0u8; PREFIX_LEN];
         buf[0..2].copy_from_slice(&self.magic.to_le_bytes());
@@ -99,7 +92,6 @@ impl FramePrefix {
         buf
     }
 
-    /// Decodes a 24-byte prefix from little-endian bytes.
     pub fn decode(bytes: &[u8]) -> Result<Self, UcpError> {
         if bytes.len() < PREFIX_LEN {
             return Err(UcpError::BufferTooShort {

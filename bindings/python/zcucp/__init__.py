@@ -1,5 +1,3 @@
-"""Thin zero-copy Python wrapper for libzcucp."""
-
 import ctypes
 
 class UcpByteView(ctypes.Structure):

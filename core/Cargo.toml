@@ -1,0 +1,15 @@
+[package]
+name = "zcucp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-Copy Universal Chunking Protocol (ZC-UCP v1.0) core library and C-ABI"
+
+[lib]
+name = "zcucp"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+xxhash-rust.workspace = true
+crc32c.workspace = true
+thiserror.workspace = true

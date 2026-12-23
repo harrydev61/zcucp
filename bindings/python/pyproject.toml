@@ -1,0 +1,5 @@
+[project]
+name = "zcucp"
+version = "0.1.0"
+description = "Thin zero-copy Python binding for ZC-UCP v1.0 (ctypes memoryview / PyO3)"
+requires-python = ">=3.10"

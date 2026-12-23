@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "core",
+    "examples/file_transfer",
+    "examples/db_batch_migrate",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+
+[workspace.dependencies]
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+crc32c = "0.6"
+thiserror = "2"

@@ -17,6 +17,7 @@ pub struct UcpConfig {
     pub min_chunk_bytes: u32,
     pub single_shot_threshold: u32,
     pub hash_algo: u8,
+    pub security_mode: u8,
 }
 
 #[repr(C)]

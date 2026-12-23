@@ -9,4 +9,5 @@ pub use traits::{
     AckStatus, CheckpointStore, ChunkData, ChunkMeta, ChunkSlice, SinkAdapter, SourceAdapter,
     Totals, UcpError,
 };
+pub use transport::{CreditWindow, Endpoint, SecurityMode, TransportStream};
 pub use wire::{FrameFlags, FramePrefix, FrameType, MAGIC, PROTOCOL_VERSION};

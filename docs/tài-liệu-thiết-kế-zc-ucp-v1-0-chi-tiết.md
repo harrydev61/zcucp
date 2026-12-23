@@ -190,7 +190,10 @@ Control Header sử dụng định dạng đọc trực tiếp không deserializ
 * **Phía Nhận (Socket → Sink):**
   * Khi biết trước `expected_bytes`, gọi `fallocate` cấp phát sẵn file staging và dùng `pwrite` ghi thẳng từng chunk vào đúng `byte_offset`. Lúc commit không cần bước copy ghép file.
   * Với streaming thuần, dùng `splice(2)` đẩy thẳng từ Socket Buffer xuống đĩa/pipe.
-* **Cân bằng Checksum & Zero-Copy:** Mặc định dùng **XXH3-64** hoặc **CRC32C** tăng tốc phần cứng (nhanh ngang băng thông RAM) và chỉ tính một lần tại nơi tạo payload. Với môi trường truyền nội bộ có mã hóa, kết hợp **kTLS** để tầng kernel đảm nhiệm toàn vẹn đường truyền.
+* **Cân bằng Checksum & Zero-Copy:** Mặc định dùng **XXH3-64** hoặc **CRC32C** tăng tốc phần cứng (nhanh ngang băng thông RAM) và chỉ tính một lần tại nơi tạo payload.
+* **Mã hóa đường truyền (`zcucp://` vs `zcucps://`):**
+  * `zcucp://host:port` (hoặc `unix:///path`): Chế độ không mã hóa cho mạng nội bộ tin cậy (`SecurityMode::Plain`).
+  * `zcucps://host:port`: Bắt buộc **TLS 1.3** (`rustls`, ALPN `zcucp/1`, tùy chọn mTLS). Trên Linux hỗ trợ nâng cấp **kTLS** (`SecurityMode::KTlsPreferred`) để tầng kernel đảm nhiệm mã hóa AES-GCM/ChaCha20-Poly1305 mà vẫn giữ nguyên `sendfile()`/`splice()` zero-copy.
 
 ---
 
